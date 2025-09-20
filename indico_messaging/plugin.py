@@ -1,0 +1,19 @@
+from indico.core.plugins import IndicoPlugin, IndicoPluginBlueprint
+from indico.core import signals
+
+
+class MessagingPlugin(IndicoPlugin):
+    """Messaging plugin
+
+    Plugin to allows broadcasting Indico events and registrations
+    """
+
+    def init(self):
+        super(MessagingPlugin, self).init()
+        self.connect(signals.event.updated, self._event_changed)
+
+    def get_blueprints(self):
+        return IndicoPluginBlueprint(self.name, __name__)
+
+    def _event_changed(self, event, changes, **kwargs):
+        print(changes)
