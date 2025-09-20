@@ -19,3 +19,7 @@ class MessagingPlugin(IndicoPlugin):
     def _event_changed(self, event, changes, **kwargs):
         print(event)
         print(json.dumps(changes))
+
+    def _booking_created(self, event, changes, **kwargs):
+        print(event)
+        print(json.dumps(changes))

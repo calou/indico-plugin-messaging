@@ -15,6 +15,9 @@ dependencies = ['indico>=3.3']
 [project.urls]
 GitHub = 'https://github.com/calou/indico-messaging'
 
+[tool.uv.workspace]
+members = ["indico_messaging/*"]
+
 [project.entry-points.'indico.plugins']
 indico-plugin-messaging = 'indico_messaging.plugin:MessagingPlugin'
 
