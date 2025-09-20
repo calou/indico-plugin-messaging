@@ -1,0 +1,45 @@
+[project]
+name = "indico-plugin-messaging"
+version = "0.0.1"
+description = "Messaging plugin for indico"
+readme = "README.md"
+classifiers = [
+    'Environment :: Plugins',
+    'Environment :: Web Environment',
+    'License :: OSI Approved :: MIT License',
+    'Programming Language :: Python :: 3.12',
+]
+requires-python = '>=3.12.2, <3.13'
+dependencies = ['indico>=3.3']
+
+[project.urls]
+GitHub = 'https://github.com/calou/indico-messaging'
+
+[project.entry-points.'indico.plugins']
+messaging = 'indico_messaging.plugin:MessagingPlugin'
+
+# [build-system]
+# requires = ['hatchling==1.27.0']
+# build-backend = 'hatchling.build'
+# 
+# [tool.hatch.build]
+# packages = ['indico_livesync']
+# exclude = [
+#     '*.no-header',
+#     '.keep',
+#     # exclude original client sources (they are all included in source maps anyway)
+#     'indico_*/client/',
+#     # no need for tests outside development
+#     'test_snapshots/',
+#     'tests/',
+#     '*_test.py',
+# ]
+# artifacts = [
+#     'indico_*/translations/**/messages-react.json',
+#     'indico_*/translations/**/*.mo',
+#     'indico_*/static/dist/',
+# ]
+# 
+# [tool.hatch.build.targets.sdist.hooks.custom]
+# path = '../hatch_build.py'
+# dependencies = ['babel==2.16.0']

@@ -1,2 +1,4 @@
-indico_messaging.egg-info
+*.egg-info
 indico_messaging/__pycache__
+build/
+dist/
