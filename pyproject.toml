@@ -15,8 +15,8 @@ dependencies = ['indico>=3.3']
 [project.urls]
 GitHub = 'https://github.com/calou/indico-messaging'
 
-[tool.uv.workspace]
-members = ["indico_messaging/*"]
+[tool.uv]
+config-settings = { editable_mode = "compat" }
 
 [project.entry-points.'indico.plugins']
 indico-plugin-messaging = 'indico_messaging.plugin:MessagingPlugin'
