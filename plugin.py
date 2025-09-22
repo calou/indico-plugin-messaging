@@ -1,3 +1,4 @@
+import os
 import json
 import pika
 from indico.core.plugins import IndicoPlugin, IndicoPluginBlueprint
@@ -28,7 +29,8 @@ class MessagingPlugin(IndicoPlugin):
         print(registration)
 
     def send_message(self, routing_key, body):
-        connection = pika.BlockingConnection(pika.ConnectionParameters("rabbitmq"))
+        host = os.environ.get("RABBITMQ_HOST")
+        connection = pika.BlockingConnection(pika.ConnectionParameters(host))
         channel = connection.channel()
         channel.queue_declare(queue=self.queue_name)
         channel.basic_publish(exchange="", routing_key=routing_key, body=body)

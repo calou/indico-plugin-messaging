@@ -3,15 +3,16 @@ name = "indico-plugin-messaging"
 version = "0.0.1"
 description = "Messaging plugin for indico"
 readme = "README.md"
-requires-python = '>=3.12.2, <3.13'
+requires-python = '>=3.12'
+
 dependencies = [
-    'indico>=3.3',
-    'pika>=1.3.2'
+    "indico==3.3.8",
+    "pika>=1.3.2",
 ]
 
 [project.urls]
-GitHub = 'https://github.com/calou/indico-messaging'
+GitHub = 'https://github.com/calou/indico-plugin-messaging'
 
 [project.entry-points.'indico.plugins']
-indico-plugin-messaging = 'indico_messaging.plugin:MessagingPlugin'
+indico-plugin-messaging = 'plugin:MessagingPlugin'
 
