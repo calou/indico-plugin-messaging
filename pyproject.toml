@@ -16,3 +16,13 @@ GitHub = 'https://github.com/calou/indico-plugin-messaging'
 [project.entry-points.'indico.plugins']
 indico-plugin-messaging = 'plugin:MessagingPlugin'
 
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = [ 'src' ]
+
+[tool.uv.sources]
+indico = { workspace = true }
+

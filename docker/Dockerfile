@@ -8,10 +8,10 @@ RUN apt-get update && \
 	groupadd -r indico && \
 	useradd -r -g indico -m -d /opt/indico indico
 
-RUN apt-get -y install gcc libpq-dev postgresql-client gettext libglib2.0-dev libpango-1.0-0  libpangoft2-1.0-0 libldap2-dev && \
+RUN apt-get -y install git gcc libpq-dev postgresql-client gettext libglib2.0-dev libpango-1.0-0  libpangoft2-1.0-0 libldap2-dev && \
   apt-get clean
 
-COPY uwsgi.ini /etc/uwsgi.ini
+COPY docker/uwsgi.ini /etc/uwsgi.ini
 
 WORKDIR /opt/indico
 
@@ -32,10 +32,16 @@ RUN set -ex && \
   . .venv/bin/activate && \
   pip install --upgrade pip setuptools wheel uwsgi indico
 
+
 RUN .venv/bin/indico setup create-symlinks /opt/indico
 
-COPY --chown=indico:indico run_indico.sh docker_entrypoint.sh /opt/indico/
+COPY --chown=indico:indico docker/run_indico.sh docker/docker_entrypoint.sh /opt/indico/
 RUN chmod 755 /opt/indico/*.sh
+
+COPY --chown=indico:indico . /indico-plugin-messaging
+RUN . .venv/bin/activate && \
+    pip install /indico-plugin-messaging
+
 
 ENTRYPOINT ["/opt/indico/docker_entrypoint.sh"]
 

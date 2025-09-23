@@ -2,8 +2,9 @@ services:
   # The main Indico container which runs flask
   # The same image is also used to run celery
   indico-web:
-    build: docker
-    command: 'pip install -e /plugin && /opt/indico/run_indico.sh'
+    build:
+      dockerfile: docker/Dockerfile
+    command: /opt/indico/run_indico.sh
     depends_on:
       - redis
     environment:
@@ -20,7 +21,6 @@ services:
      # directly via localhost:9090. In that case, static assets are served by flask
       - "9090:59999"
     volumes:
-      - '.:/plugin'
       - 'archive:/opt/indico/archive' # file storage
       - 'customization:/opt/indico/custom'
       - 'static-files:/opt/indico/static-shared'
